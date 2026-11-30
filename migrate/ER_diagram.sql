@@ -15,7 +15,6 @@ CREATE TABLE tb_album (
     formato VARCHAR(50),
     caminho_capa VARCHAR(255),
     nome_artista VARCHAR(255),
-    id_artista INT NOT NULL,
     id_usuario INT NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES tb_usuario(id_usuario)
 );
