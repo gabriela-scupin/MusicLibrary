@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS musiclibary;
 USE musiclibary;
 
+
 CREATE TABLE tb_usuario (
     id_usuario INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
