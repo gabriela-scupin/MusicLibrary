@@ -6,7 +6,7 @@ class Album:
         pass
 
     @staticmethod
-    def incluir(id_album: str, titulo_album: float, ano: str, formato: str, nome_artista:str)-> int:
+    def cadastrar (titulo_album: str, ano: str, formato: str, nome_artista:str, caminho_capa: str=None)-> int:
         conexao, cursor = Conexao().conectar()
 
         if not conexao:
@@ -14,7 +14,7 @@ class Album:
             return None
 
         try:
-            cursor.execute("INSERT INTO tb_album (id_album, titulo_album, ano, formato, nome_artista) VALUES (%s, %s, %s, %s, %s)", [id_album, titulo_album, ano, formato, nome_artista])
+            cursor.execute("INSERT INTO tb_album ( titulo_album, ano, formato, nome_artista) VALUES ( %s, %s, %s, %s)", [ titulo_album, ano, formato, nome_artista])
 
 
             id_album = cursor.lastrowid
@@ -27,4 +27,23 @@ class Album:
         except Exception as e:
             print (f"ERRO AO INSERIR: {e}")
             return None
+
+    @staticmethod
+    def excluir(id_album: int) -> bool:
+        conexao, cursor = Conexao().conectar()
+
+        if not conexao:
+            print("Erro em conexão!")
+            return None
         
+        try:
+            cursor.execute("SELECT id_album FROM tb_despesas WHERE id_despesa= %s;", [id_album])
+
+            conexao.commit()
+            conexao.close()
+
+            return True
+        
+        except Exception as e:
+            print(f"ERRO AO EXCLUIR: {e}")
+            return False
