@@ -6,7 +6,7 @@ class Album:
         pass
 
     @staticmethod
-    def incluir(id_album: str, titulo_album: float, ano: str, formato: str, nome_artista:str)-> int:
+    def incluir( titulo_album: float, ano: str, formato: str, nome_artista:str, id_usuario: str)-> int:
         conexao, cursor = Conexao().conectar()
 
         if not conexao:
@@ -14,7 +14,7 @@ class Album:
             return None
 
         try:
-            cursor.execute("INSERT INTO tb_album (id_album, titulo_album, ano, formato, nome_artista) VALUES (%s, %s, %s, %s, %s)", [id_album, titulo_album, ano, formato, nome_artista])
+            cursor.execute("INSERT INTO tb_album (titulo_album, ano, formato, nome_artista, id_usuario) VALUES (%s, %s, %s, %s, %s)", [ titulo_album, ano, formato, nome_artista, id_usuario])
 
 
             id_album = cursor.lastrowid
