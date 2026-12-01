@@ -34,7 +34,7 @@ class Usuario:
             print ("Erro ao tentar verificar!")
             return None
 
-        cursor.execute("SELECT * FROM tb_usuario where login = %s and senha = %s;", [nome, senha])
+        cursor.execute("SELECT * FROM tb_usuario where nome = %s and senha = %s;", [nome, senha])
 
         resultado = cursor.fetchone()
 

@@ -1,11 +1,27 @@
 import flet as ft
 from src.model.usuario_model import Usuario
+from src.model.album_model import Album
+from src.view.tela_login_view import LoginView
+from src.view.adicionar_album_view import Album
+
+# PALETA DE CORES
+ROXO_ESCURO = "#21152E"
+ROXO = "#7046A3"
+LILAS = "#B995D6"
+LAVANDA = "#E9DDF2"
+BRANCO = "#F8F5FA"
+GRAFITE = "#29232F"
+DOURADO = "#D6B56D"
+
+# FONTES
+FONTE_PRINCIPAL = "Poppins"
+FONTE_SECUNDARIA = "Georgia"
 
 class CadastroUsuarioView(ft.View):
     def __init__(self, pagina: ft.Page):
         super().__init__()
         self.route = "/cadastro"
-        self.bgcolor= "#e4e0e3" 
+        self.bgcolor= ROXO
 
         self.pagina = pagina
 
@@ -13,23 +29,33 @@ class CadastroUsuarioView(ft.View):
         self.vertical_alignment= ft.CrossAxisAlignment.CENTER
 
         self.campo_usuario = ft.TextField(label= "Nome de usuário",
-                                     border_color= "#000000",
+                                     border_color= GRAFITE,
+                                     bgcolor= GRAFITE,
                                      border_radius=8,
-                                     border_width=1)
+                                     border_width=3)
 
         self.campo_senha = ft.TextField(label= "Senha",
-                                     border_color= "#000000",
+                                     border_color= GRAFITE,
+                                     bgcolor= GRAFITE,
                                      border_radius=8,
-                                     border_width=1, password= True, can_reveal_password=True)
+                                     border_width=3, password= True, can_reveal_password=True)
         
+        subtitulo = ft.Text(value="CRIE UMA CONTA NO MUSICLIBARY!", size=30, weight="bold",
+                        font_family=FONTE_PRINCIPAL, color= ROXO_ESCURO)
 
-        botao_cadastrar= ft.Button(content="CADASTRAR" , width=200, on_click= self.cadastrar)
+        botao_cadastrar= ft.Button(content="CADASTRAR" , bgcolor=LILAS, width=200, on_click= self.cadastrar)
 
-        self.controls=[self.campo_usuario, self.campo_senha, botao_cadastrar]
+        botao_voltar= ft.TextButton(content=ft.Text(value="JÁ TEM UMA CONTA? CLIQUE AQUI", text_align="CENTER", color= GRAFITE), width=200, on_click=self.ir_login)
+
+        self.controls=[subtitulo, self.campo_usuario, self.campo_senha, botao_cadastrar, botao_voltar]
 
     def cadastrar(self):
         usuario = self.campo_usuario.value
         senha = self.campo_senha.value
+
+        if usuario == "" or senha == "":
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao tentar cadastrar!"), bgcolor="#830000"))
+            return
 
         resultado = Usuario().cadastrar(usuario,senha)
 
@@ -37,3 +63,6 @@ class CadastroUsuarioView(ft.View):
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro realizado!"), bgcolor="#414141"))
         else:
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao tentar cadastrar!"), bgcolor="#830000"))
+
+    async def ir_login(self):
+        await self.pagina.push_route("/login")
