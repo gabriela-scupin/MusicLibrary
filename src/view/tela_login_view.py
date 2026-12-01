@@ -19,29 +19,27 @@ class LoginView(ft.View):
         super().__init__()
         
         self.route= "/login"
-        self.bgcolor= ROXO 
+        self.bgcolor= ROXO_ESCURO
 
         self.horizontal_alignment= ft.CrossAxisAlignment.CENTER
         self.vertical_alignment= ft.CrossAxisAlignment.CENTER
 
         self.campo_usuario = ft.TextField(label= "Faça login",
-                                     border_color= GRAFITE,
-                                     bgcolor= GRAFITE,
+                                     border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=1)
+                                     border_width=2)
 
         self.campo_senha = ft.TextField(label= "Senha",
-                                     border_color= GRAFITE,
-                                     bgcolor= GRAFITE,
+                                     border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=1, password= True, can_reveal_password=True)
+                                     border_width=2, password= True, can_reveal_password=True)
         
         subtitulo = ft.Text(value="ENTRE NA CONTA JA EXISTENTE", size=30, weight="bold",
-                          font_family= FONTE_PRINCIPAL, color= ROXO_ESCURO)
+                          font_family= FONTE_PRINCIPAL, color= LAVANDA)
 
-        botao_cadastrar= ft.Button(content="ENTRAR" , width=200, bgcolor=LILAS, on_click= self.logar)
+        botao_cadastrar= ft.Button(content="ENTRAR" , width=200, bgcolor=ROXO, color=BRANCO, on_click= self.logar)
 
-        botao_voltar= ft.TextButton(content=ft.Text(value="VOLTE PARA O INICIO", text_align="CENTER", color= GRAFITE), width=200, on_click=self.ir_cadastro)
+        botao_voltar= ft.TextButton(content=ft.Text(value="VOLTE PARA O INICIO", text_align="CENTER", color= BRANCO), width=200, on_click=self.ir_cadastro)
 
 
         self.controls=[subtitulo, self.campo_usuario, self.campo_senha, botao_cadastrar, botao_voltar]

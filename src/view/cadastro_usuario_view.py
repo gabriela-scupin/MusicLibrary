@@ -21,33 +21,33 @@ class CadastroUsuarioView(ft.View):
     def __init__(self, pagina: ft.Page):
         super().__init__()
         self.route = "/cadastro"
-        self.bgcolor= ROXO
+        self.bgcolor= ROXO_ESCURO
 
         self.pagina = pagina
 
         self.horizontal_alignment= ft.CrossAxisAlignment.CENTER
         self.vertical_alignment= ft.CrossAxisAlignment.CENTER
 
+        logo= ft.Image("documents/img/lo (1).png" ,width=600, height=500, border_radius=0)
+
         self.campo_usuario = ft.TextField(label= "Nome de usuário",
-                                     border_color= GRAFITE,
-                                     bgcolor= GRAFITE,
+                                     border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=3)
+                                     border_width=2)
 
         self.campo_senha = ft.TextField(label= "Senha",
-                                     border_color= GRAFITE,
-                                     bgcolor= GRAFITE,
+                                     border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=3, password= True, can_reveal_password=True)
+                                     border_width=2, password= True, can_reveal_password=True)
         
-        subtitulo = ft.Text(value="CRIE UMA CONTA NO MUSICLIBARY!", size=30, weight="bold",
-                        font_family=FONTE_PRINCIPAL, color= ROXO_ESCURO)
+        subtitulo = ft.Text(value="CRIE UMA CONTA NO MUSIC LIBARY!", size=30, weight="bold",
+                        font_family=FONTE_PRINCIPAL, color= LAVANDA)
 
-        botao_cadastrar= ft.Button(content="CADASTRAR" , bgcolor=LILAS, width=200, on_click= self.cadastrar)
+        botao_cadastrar= ft.Button(content="CADASTRAR" , bgcolor=ROXO, color= BRANCO, width=200, on_click= self.cadastrar)
 
-        botao_voltar= ft.TextButton(content=ft.Text(value="JÁ TEM UMA CONTA? CLIQUE AQUI", text_align="CENTER", color= GRAFITE), width=200, on_click=self.ir_login)
+        botao_voltar= ft.TextButton(content=ft.Text(value="JÁ TEM UMA CONTA? CLIQUE AQUI", text_align="CENTER", color= BRANCO), width=200, on_click=self.ir_login)
 
-        self.controls=[subtitulo, self.campo_usuario, self.campo_senha, botao_cadastrar, botao_voltar]
+        self.controls=[logo, subtitulo, self.campo_usuario, self.campo_senha, botao_cadastrar, botao_voltar]
 
     def cadastrar(self):
         usuario = self.campo_usuario.value

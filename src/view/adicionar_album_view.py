@@ -2,6 +2,20 @@
 import flet as ft
 from src.model.album_model import Album
 
+# PALETA DE CORES
+ROXO_ESCURO = "#21152E"
+ROXO = "#7046A3"
+LILAS = "#B995D6"
+LAVANDA = "#E9DDF2"
+BRANCO = "#F8F5FA"
+GRAFITE = "#29232F"
+DOURADO = "#D6B56D"
+
+# FONTES
+FONTE_PRINCIPAL = "Poppins"
+FONTE_SECUNDARIA = "Georgia"
+
+
 class AdicionarAlbumView(ft.View):
     def __init__(self, pagina: ft.Page):
         super().__init__()
@@ -10,13 +24,13 @@ class AdicionarAlbumView(ft.View):
         self.route = "/adicionar_album"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
 
-        self.bgcolor = "#d3a4fa"
+        self.bgcolor = ROXO_ESCURO
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
         titulo = ft.Text(
-            value="TELA DE CADASTRO DE ALBUM",
+            value="CADASTRO DE ALBUM",
             weight="bold",
-            font_family="arial")
+            font_family=FONTE_SECUNDARIA, width= 150, color=LILAS)
 
         self.id_usuario = pagina.session.store.get("usuario_logado")["id_usuario"]
 
@@ -27,7 +41,8 @@ class AdicionarAlbumView(ft.View):
 
         botao_cadastrar = ft.Button(
             content="Cadastrar",
-            on_click=self.incluir)
+            on_click=self.incluir,
+            bgcolor=ROXO)
 
         self.controls = [
             titulo,
