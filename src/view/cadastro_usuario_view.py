@@ -28,7 +28,7 @@ class CadastroUsuarioView(ft.View):
         self.horizontal_alignment= ft.CrossAxisAlignment.CENTER
         self.vertical_alignment= ft.CrossAxisAlignment.CENTER
 
-        logo= ft.Image("documents/img/lo (1).png" ,width=600, height=500, border_radius=0)
+        logo= ft.Image("documents/img/lo (1).png" ,width=600, height=500)
 
         self.campo_usuario = ft.TextField(label= "Nome de usuário",
                                      border_color= BRANCO,

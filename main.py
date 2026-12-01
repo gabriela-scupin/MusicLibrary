@@ -2,6 +2,7 @@ import flet as ft
 from src.view.adicionar_album_view import AdicionarAlbumView
 from src.view.cadastro_usuario_view import CadastroUsuarioView
 from src.view.tela_login_view import LoginView
+from src.view.historico_musicas_view import HistoricoMusicasView
 
 def main(page: ft.Page):
     page.window.width= 900
@@ -14,12 +15,15 @@ def main(page: ft.Page):
         if item_clicado == 0:
             page.navigate("/cadastro")
         elif item_clicado == 1:
-            page.navigate("/adicionaralbum")
+            page.navigate("/adicionar_album")
+        elif item_clicado == 2:
+            page.navigate("/historico_musicas")
         elif item_clicado == 3:
             page.navigate("/login")
 
         barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.CIRCLE, label="Login"),
-            ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm")])
+            ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm"),
+            ft.NavigationBarDestination(icon=ft.Icons.ALBUM, label="Histórico")])
         
 
     def roteamento(e=None):
@@ -36,7 +40,10 @@ def main(page: ft.Page):
         elif page.route == "/adicionar_album":
             tela_adicionar_album = AdicionarAlbumView(page)
             page.views.append(tela_adicionar_album)
-        
+
+        elif page.route == "/historico_musicas":
+            tela_historico = HistoricoMusicasView(page)
+            page.views.append(tela_historico)
 
     page.on_route_change = roteamento
     roteamento()

@@ -27,4 +27,32 @@ class Album:
         except Exception as e:
             print (f"ERRO AO INSERIR: {e}")
             return None
-        
+
+
+    
+    @staticmethod
+    def listar(id_usuario):
+        conexao, cursor = Conexao().conectar()
+
+        if not conexao:
+            print("ERRO AO CONECTAR")
+            return None
+
+        try:
+            cursor.execute(
+                """SELECT id_album, titulo_album, ano, formato, nome_artista
+                FROM tb_album
+                WHERE id_usuario = %s""",
+                [id_usuario]
+            )
+
+            resultado = cursor.fetchall()
+
+            conexao.close()
+
+            return resultado
+
+        except Exception as e:
+            print(f"ERRO AO LISTAR: {e}")
+            conexao.close()
+            return None
