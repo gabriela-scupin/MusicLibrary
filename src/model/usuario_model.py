@@ -14,7 +14,7 @@ class Usuario:
                 print ("Erro ao tentar conectar!")
                 return False
 
-            cursor.execute("INSERT INTO tb_usuarios (nome, senha) VALUES (%s, %s)", [nome, senha])
+            cursor.execute("INSERT INTO tb_usuario (nome, senha) VALUES (%s, %s)", [nome, senha])
             
             conexao.commit()
             conexao.close()
@@ -34,7 +34,7 @@ class Usuario:
             print ("Erro ao tentar verificar!")
             return None
 
-        cursor.execute("SELECT * FROM tb_usuarios where login = %s and senha = %s;", [nome, senha])
+        cursor.execute("SELECT * FROM tb_usuario where login = %s and senha = %s;", [nome, senha])
 
         resultado = cursor.fetchone()
 
