@@ -16,7 +16,7 @@ def main(page: ft.Page):
             page.navigate("/adicionar_album")
 
         elif item_clicado == 1:
-            page.navigate("/historico musicas")
+            page.navigate("/historico_musicas")
 
         elif item_clicado == 2:
             page.navigate("/login")
@@ -51,6 +51,7 @@ def main(page: ft.Page):
     roteamento()
 
     page.navigate("/cadastro")
-    
+
+    page.update()    
 
 ft.run(main)

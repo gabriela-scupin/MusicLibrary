@@ -22,7 +22,7 @@ class HistoricoMusicasView(ft.View):
         self.lista_albuns = ft.Column(
             controls=[])
 
-        self.id_usuario = pagina.session.store.get("usuario_logado")[0]
+        self.id_usuario = pagina.session.store.get("usuario_logado")["id_usuario"]
 
         self.controls =[
             titulo,
@@ -31,24 +31,29 @@ class HistoricoMusicasView(ft.View):
 
         self.buscar_albuns()
 
+
     def buscar_albuns(self):
         albuns = Album.listar(self.id_usuario)
 
         if albuns:
             for album in albuns:
                 card = ft.Container(
-                    bgcolor="#E9DDF2",
-                    border_radius=15,
-                    padding=20,
-                    content=ft.Column(
-                        controls=[
-                            ft.Text(album[1], size=20, weight="bold"),
-                            ft.Text(f"Artista: {album[4]}"),
-                            ft.Text(f"Ano: {album[2]}"),
-                            ft.Text(f"Formato: {album[3]}")]))
+                bgcolor="#E9DDF2",
+                border_radius=15,
+                padding=20,
+                content=ft.Column(
+                    controls=[
+                        ft.Text(album['titulo_album'], size=20, weight="bold"),
+                        ft.Text(f"Artista: {album['nome_artista']}"),
+                        ft.Text(f"Ano: {album['ano']}"),
+                        ft.Text(f"Formato: {album['formato']}")
+                    ]
+                )
+            )
 
-                self.lista_albuns.controls.append(card)
+            self.lista_albuns.controls.append(card)
 
         else:
-            self.lista_albuns.controls.append(ft.Text("Nenhum álbum cadastrado ainda."))
+            self.lista_albuns.controls.append(
+            ft.Text("Nenhum álbum cadastrado ainda."))
 
