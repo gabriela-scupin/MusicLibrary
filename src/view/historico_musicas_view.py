@@ -32,28 +32,36 @@ class HistoricoMusicasView(ft.View):
         self.buscar_albuns()
 
 
+
     def buscar_albuns(self):
         albuns = Album.listar(self.id_usuario)
 
         if albuns:
             for album in albuns:
                 card = ft.Container(
-                bgcolor="#E9DDF2",
-                border_radius=15,
-                padding=20,
-                content=ft.Column(
-                    controls=[
-                        ft.Text(album['titulo_album'], size=20, weight="bold"),
-                        ft.Text(f"Artista: {album['nome_artista']}"),
-                        ft.Text(f"Ano: {album['ano']}"),
-                        ft.Text(f"Formato: {album['formato']}")
-                    ]
+                    bgcolor="#E9DDF2",
+                    border_radius=15,
+                    padding=20,
+                    content=ft.Column(
+                        controls=[
+                            ft.Image(
+                                src=album['caminho_capa'],
+                                width=150,
+                                height=150,
+                                fit=ft.BoxFit.CONTAIN
+                            ),
+                            ft.Text(album['titulo_album'], size=20, weight="bold"),
+                            ft.Text(f"Artista: {album['nome_artista']}"),
+                            ft.Text(f"Ano: {album['ano']}"),
+                            ft.Text(f"Formato: {album['formato']}")
+                        ]
+                    )
                 )
-            )
 
-            self.lista_albuns.controls.append(card)
+                self.lista_albuns.controls.append(card)
 
         else:
             self.lista_albuns.controls.append(
-            ft.Text("Nenhum álbum cadastrado ainda."))
+                ft.Text("Nenhum álbum cadastrado ainda.")
+            )
 

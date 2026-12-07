@@ -38,6 +38,7 @@ class AdicionarAlbumView(ft.View):
         self.campo_ano = ft.TextField(label="Ano de lançamento")
         self.campo_formato = ft.TextField(label="Formato de reprodução")
         self.campo_nome_artista = ft.TextField(label="Nome do artista")
+        self.campo_capa= ft.TextField(label="Cole o link url da capa do albúm")
 
         botao_cadastrar = ft.Button(
             content="Cadastrar",
@@ -50,6 +51,7 @@ class AdicionarAlbumView(ft.View):
             self.campo_ano,
             self.campo_formato,
             self.campo_nome_artista,
+            self.campo_capa,
             botao_cadastrar]
 
     def incluir(self, e):
@@ -57,15 +59,17 @@ class AdicionarAlbumView(ft.View):
         ano = self.campo_ano.value
         formato = self.campo_formato.value
         nome_artista = self.campo_nome_artista.value
+        capa = self.campo_capa.value
 
         resultado = Album().incluir(
             titulo,
             ano,
             formato,
             nome_artista,
-            self.id_usuario)
+            self.id_usuario,
+            capa)
 
-        if resultado ==True:
+        if resultado:
             self.pagina.show_dialog(
                 ft.SnackBar(
                     ft.Text("Cadastro do Álbum efetuado com sucesso!"),
