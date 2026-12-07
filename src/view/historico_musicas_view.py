@@ -1,5 +1,5 @@
 import flet as ft
-from src.model. album_model import Album
+from src.model.album_model import Album
 
 
 class HistoricoMusicasView(ft.View):
@@ -24,7 +24,7 @@ class HistoricoMusicasView(ft.View):
 
         self.id_usuario = pagina.session.store.get("usuario_logado")[0]
 
-        self.controls = [
+        self.controls =[
             titulo,
             self.lista_albuns]
 
