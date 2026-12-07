@@ -1,6 +1,7 @@
 import flet as ft
 from src.view.adicionar_album_view import AdicionarAlbumView
 from src.view.cadastro_usuario_view import CadastroUsuarioView
+from src.view.tela_login_view import LoginView
 
 
 def main(page: ft.Page):
@@ -15,6 +16,8 @@ def main(page: ft.Page):
             page.navigate("/cadastro")
         elif item_clicado == 1:
             page.navigate("/adicionaralbum")
+        elif item_clicado == 3:
+            page.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.CIRCLE, label="Login"),
             ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm")])
