@@ -2,6 +2,7 @@ import flet as ft
 from src.view.adicionar_album_view import AdicionarAlbumView
 from src.view.cadastro_usuario_view import CadastroUsuarioView
 
+
 def main(page: ft.Page):
     page.window.width= 900
     page.window.height= 800
@@ -15,7 +16,7 @@ def main(page: ft.Page):
         elif item_clicado == 1:
             page.navigate("/adicionaralbum")
 
-        barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.CIRCLE, label="Login"),
+    barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.CIRCLE, label="Login"),
             ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm")])
         
 
@@ -24,12 +25,16 @@ def main(page: ft.Page):
 
         if page.route == "/cadastro":
             tela_cadastro_usuario = CadastroUsuarioView(page)
-            
             page.views.append(tela_cadastro_usuario)
 
-        elif page.route == "/adicionar_album":
-            tela_login =  CadastroUsuarioView(page)
+        elif page.route == "/login":
+            tela_login = LoginView(page)
             page.views.append(tela_login)
+
+        elif page.route == "/adicionar_album":
+            tela_adicionar_album = AdicionarAlbumView(page)
+            page.views.append(tela_adicionar_album)
+        
 
     page.on_route_change = roteamento
     roteamento()
