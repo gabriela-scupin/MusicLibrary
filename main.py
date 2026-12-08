@@ -2,7 +2,6 @@ import flet as ft
 from src.view.adicionar_album_view import AdicionarAlbumView
 from src.view.cadastro_usuario_view import CadastroUsuarioView
 from src.view.tela_login_view import LoginView
-from src.view.historico_musicas_view import HistoricoMusicasView
 
 def main(page: ft.Page):
     page.window.width= 900
@@ -13,18 +12,15 @@ def main(page: ft.Page):
     def navegacao(componente):
         item_clicado = componente.control.selected_index
         if item_clicado == 0:
-            page.navigate("/adicionar_album")
-
+            page.navigate("/cadastro")
         elif item_clicado == 1:
-            page.navigate("/historico_musicas")
-
-        elif item_clicado == 2:
+            page.navigate("/adicionaralbum")
+        elif item_clicado == 3:
             page.navigate("/login")
 
-
-    barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm"),
-                                                     ft.NavigationBarDestination(icon=ft.Icons.ACCOUNT_BOX_OUTLINED, label="Histórico de albuns"),
-                                ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")], on_change=navegacao)
+        barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.CIRCLE, label="Login"),
+            ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Adicionar albúm")])
+        
 
     def roteamento(e=None):
         page.views.clear()
