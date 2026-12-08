@@ -30,15 +30,15 @@ class AdicionarAlbumView(ft.View):
         titulo = ft.Text(
             value="CADASTRO DE ALBUM",
             weight="bold",
-            font_family=FONTE_SECUNDARIA, width= 150, color=LILAS)
+            font_family=FONTE_SECUNDARIA, width= 300, color=LILAS)
 
         self.id_usuario = pagina.session.store.get("usuario_logado")["id_usuario"]
 
-        self.campo_titulo = ft.TextField(label="Título do Álbum")
-        self.campo_ano = ft.TextField(label="Ano de lançamento")
-        self.campo_formato = ft.TextField(label="Formato de reprodução")
-        self.campo_nome_artista = ft.TextField(label="Nome do artista")
-        self.campo_capa= ft.TextField(label="Cole o link url da capa do albúm")
+        self.campo_titulo = ft.TextField(label="Título do Álbum", color='#ffffff')
+        self.campo_ano = ft.TextField(label="Ano de lançamento", color='#ffffff')
+        self.campo_formato = ft.TextField(label="Formato de reprodução", color='#ffffff')
+        self.campo_nome_artista = ft.TextField(label="Nome do artista", color='#ffffff')
+        self.campo_capa= ft.TextField(label="Cole o link url da capa do albúm", color='#ffffff')
 
         botao_cadastrar = ft.Button(
             content="Cadastrar",

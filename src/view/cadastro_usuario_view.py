@@ -28,17 +28,17 @@ class CadastroUsuarioView(ft.View):
         self.horizontal_alignment= ft.CrossAxisAlignment.CENTER
         self.vertical_alignment= ft.CrossAxisAlignment.CENTER
 
-        logo= ft.Image("documents/img/lo (1).png" ,width=600, height=500)
+        logo= ft.Image("documents/img/Capturar.PNG" ,width=500, height=400)
 
         self.campo_usuario = ft.TextField(label= "Nome de usuário",
                                      border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=2)
+                                     border_width=2, color='#ffffff')
 
         self.campo_senha = ft.TextField(label= "Senha",
                                      border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=2, password= True, can_reveal_password=True)
+                                     border_width=2, password= True, can_reveal_password=True, color='#ffffff')
         
         subtitulo = ft.Text(value="CRIE UMA CONTA NO MUSIC LIBARY!", size=30, weight="bold",
                         font_family=FONTE_PRINCIPAL, color= LAVANDA)

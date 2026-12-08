@@ -20,7 +20,7 @@ class HistoricoMusicasView(ft.View):
             color="#21152E")
 
         self.lista_albuns = ft.Column(
-            controls=[])
+            controls=[], height= 800, scroll= ft.ScrollMode.ALWAYS)
 
         self.id_usuario = pagina.session.store.get("usuario_logado")["id_usuario"]
 
@@ -65,3 +65,5 @@ class HistoricoMusicasView(ft.View):
                 ft.Text("Nenhum álbum cadastrado ainda.")
             )
 
+    def excluir(self):
+        

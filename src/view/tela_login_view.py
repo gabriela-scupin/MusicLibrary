@@ -27,12 +27,12 @@ class LoginView(ft.View):
         self.campo_usuario = ft.TextField(label= "Faça login",
                                      border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=2)
+                                     border_width=2, color='#ffffff')
 
         self.campo_senha = ft.TextField(label= "Senha",
                                      border_color= BRANCO,
                                      border_radius=8,
-                                     border_width=2, password= True, can_reveal_password=True)
+                                     border_width=2, password= True, can_reveal_password=True, color='#ffffff')
         
         subtitulo = ft.Text(value="ENTRE NA CONTA JA EXISTENTE", size=30, weight="bold",
                           font_family= FONTE_PRINCIPAL, color= LAVANDA)
