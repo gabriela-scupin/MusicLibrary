@@ -53,7 +53,8 @@ class HistoricoMusicasView(ft.View):
                             ft.Text(album['titulo_album'], size=20, weight="bold"),
                             ft.Text(f"Artista: {album['nome_artista']}"),
                             ft.Text(f"Ano: {album['ano']}"),
-                            ft.Text(f"Formato: {album['formato']}")
+                            ft.Text(f"Formato: {album['formato']}"),
+                            ft.Button(content="Excluir", on_click=self.excluir_album, key=album["id_album"])
                         ]
                     )
                 )
@@ -65,5 +66,11 @@ class HistoricoMusicasView(ft.View):
                 ft.Text("Nenhum álbum cadastrado ainda.")
             )
 
-    def excluir(self):
-        
+    def excluir_album(self, e):
+        id_album = e.control.key
+        resultado = Album.excluir(id_album, self.id_usuario)
+
+        if resultado:
+            self.lista_albuns.controls.clear()
+            self.buscar_albuns()
+            self.update()

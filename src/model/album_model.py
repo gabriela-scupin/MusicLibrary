@@ -62,3 +62,29 @@ class Album:
             print(f"ERRO AO LISTAR: {e}")
             conexao.close()
             return None
+
+
+    @staticmethod
+    def excluir(id_album, id_usuario):
+        conexao, cursor = Conexao().conectar()
+
+        if not conexao:
+            print("ERRO AO CONECTAR")
+            return None
+
+        try:
+            cursor.execute(
+                """DELETE FROM tb_album
+                WHERE id_album = %s AND id_usuario = %s""",
+                [id_album, id_usuario]
+            )
+
+            conexao.commit()
+            conexao.close()
+
+            return True
+
+        except Exception as e:
+            print(f"ERRO AO EXCLUIR: {e}")
+            conexao.close()
+            return None
